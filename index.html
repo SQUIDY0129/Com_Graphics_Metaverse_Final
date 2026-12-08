@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>조명 · 텍스쳐 비교 뷰어</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; background: #f4f4f4; }
+  #wrap { display: flex; gap: 20px; align-items: flex-start; }
+  canvas { background: #000; }
+  #panel { background: #fff; padding: 12px 16px; border-radius: 6px; width: 300px; }
+  h3 { margin: 12px 0 6px; font-size: 15px; border-bottom: 1px solid #ddd; }
+  label { display: block; margin: 6px 0 2px; font-size: 13px; }
+  input[type=range] { width: 100%; }
+  button { margin-right: 4px; }
+  #info { margin-top: 10px; font-size: 12px; color: #555; }
+</style>
+</head>
+<body>
+<h2>조명 · 텍스쳐 비교 뷰어</h2>
+<div id="wrap">
+  <canvas id="gl-canvas" width="600" height="600">
+    브라우저가 canvas를 지원하지 않습니다.
+  </canvas>
+
+  <div id="panel">
+    <h3>물체</h3>
+    <select id="shape">
+      <option value="sphere">구</option>
+      <option value="cube">정육면체</option>
+    </select>
+    <label>구 분할 수: <span id="segVal">8</span></label>
+    <input id="seg" type="range" min="4" max="48" step="1" value="8">
+
+    <h3>회전</h3>
+    <button id="xButton">X축</button>
+    <button id="yButton">Y축</button>
+    <button id="zButton">Z축</button>
+    <label><input id="auto" type="checkbox" checked> 자동 회전</label>
+    <label>속도</label>
+    <input id="speed" type="range" min="0" max="5" step="0.1" value="1">
+
+    <h3>Shading 방식</h3>
+    <select id="shading">
+      <option value="gouraud">Gouraud (정점별)</option>
+      <option value="phong">Phong (단편별)</option>
+    </select>
+
+    <h3>조명</h3>
+    <label>광원 X 위치: <span id="lightVal">2.0</span></label>
+    <input id="lightX" type="range" min="-4" max="4" step="0.1" value="2">
+    <label>반짝임 계수: <span id="shineVal">50</span></label>
+    <input id="shine" type="range" min="1" max="200" step="1" value="50">
+
+    <h3>텍스쳐</h3>
+    <label><input id="useTex" type="checkbox" checked> 텍스쳐 사용</label>
+    <select id="filter">
+      <option value="nearest">NEAREST (점 표본화)</option>
+      <option value="linear">LINEAR (선형 필터링)</option>
+    </select>
+
+    <div id="info">
+      팁: 구 분할 수를 낮추고 Gouraud ↔ Phong을 바꿔 보면 하이라이트 차이가 잘 보임
+    </div>
+  </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
